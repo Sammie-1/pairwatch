@@ -6,6 +6,8 @@ services:
     name: pairwatch
     runtime: python
     plan: free
+    # Same region as the database (Neon, AWS US East 1), so queries stay fast.
+    region: virginia
     buildCommand: pip install .
     startCommand: pairwatch serve --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
