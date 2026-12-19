@@ -220,8 +220,11 @@ main {
   flex: 1;
 }
 
-main:focus:not(:focus-visible) {
-  outline: none;
+/* Focus moves here on a page change so screen readers start at the top.
+   It is not a control, so it shows no ring (kept visible in forced colours). */
+main:focus,
+main:focus-visible {
+  outline: 2px solid transparent;
 }
 
 .page {
