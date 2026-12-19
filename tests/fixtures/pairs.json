@@ -1,0 +1,427 @@
+[
+ {
+  "chainId": "solana",
+  "dexId": "pumpswap",
+  "url": "https://dexscreener.com/solana/fujwjymiuv3zqyqmbo1ac9bm2feqoa345uyy6zqdvolm",
+  "pairAddress": "FUjwjymiUV3ZqyQMbo1ac9Bm2FeqoA345UYy6zQdVoLM",
+  "baseToken": {
+   "address": "7fajjh4tgjtTKyNS2L4CSDbc7GzmBeWszVhuxGDKpump",
+   "name": "EYEKLO",
+   "symbol": "EYEKLO"
+  },
+  "quoteToken": {
+   "address": "So11111111111111111111111111111111111111112",
+   "name": "Wrapped SOL",
+   "symbol": "SOL"
+  },
+  "priceNative": "0.0000006689",
+  "priceUsd": "0.00004019",
+  "txns": {
+   "m5": {
+    "buys": 159,
+    "sells": 139
+   },
+   "h1": {
+    "buys": 6105,
+    "sells": 4278
+   },
+   "h6": {
+    "buys": 6587,
+    "sells": 4929
+   },
+   "h24": {
+    "buys": 6587,
+    "sells": 4929
+   }
+  },
+  "volume": {
+   "h24": 280573.39,
+   "h6": 280573.39,
+   "h1": 227527.13,
+   "m5": 14682.28
+  },
+  "priceChange": {
+   "m5": -12.56,
+   "h1": -29.48,
+   "h6": 61.07,
+   "h24": 61.07
+  },
+  "liquidity": {
+   "base": 168850532,
+   "quote": 94.1494,
+   "usd": 12444.36
+  },
+  "fdv": 40159,
+  "marketCap": 40159,
+  "pairCreatedAt": 1797661455000
+ },
+ {
+  "chainId": "solana",
+  "dexId": "pumpswap",
+  "url": "https://dexscreener.com/solana/2dvyhhppbbacngwb2mqqxp2vgmjnq4pxuqr43ujdbtvk",
+  "pairAddress": "2DvyHhpPbbACNGWb2mQqxp2VGMjnQ4pXUQr43uJdbTvK",
+  "baseToken": {
+   "address": "6VAnSL5RbAtYuky4FZWRUg9fCY8Q4H72ySirVPj5pump",
+   "name": "Catemas",
+   "symbol": "CATEMAS"
+  },
+  "quoteToken": {
+   "address": "So11111111111111111111111111111111111111112",
+   "name": "Wrapped SOL",
+   "symbol": "SOL"
+  },
+  "priceNative": "0.00000005633",
+  "priceUsd": "0.000003392",
+  "txns": {
+   "m5": {
+    "buys": 1,
+    "sells": 2
+   },
+   "h1": {
+    "buys": 80,
+    "sells": 79
+   },
+   "h6": {
+    "buys": 1413,
+    "sells": 1316
+   },
+   "h24": {
+    "buys": 1413,
+    "sells": 1316
+   }
+  },
+  "volume": {
+   "h24": 57215.49,
+   "h6": 57215.49,
+   "h1": 2961.7,
+   "m5": 9.14
+  },
+  "priceChange": {
+   "m5": 0.09,
+   "h1": -41,
+   "h6": -87.51,
+   "h24": -87.51
+  },
+  "liquidity": {
+   "base": 558175189,
+   "quote": 14.1641,
+   "usd": 2746.25
+  },
+  "fdv": 3388,
+  "marketCap": 3388,
+  "pairCreatedAt": 1797661116000
+ },
+ {
+  "chainId": "solana",
+  "dexId": "pumpswap",
+  "url": "https://dexscreener.com/solana/ew1q8hcf9eu9uwjzzvdjsz4qjtgbma1e8qm9h1bmji3a",
+  "pairAddress": "EW1Q8HCf9eu9UwjZzvdjSz4QjtgbmA1e8qM9H1bMji3a",
+  "baseToken": {
+   "address": "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump",
+   "name": "Santa Claude",
+   "symbol": "SCLAUDE"
+  },
+  "quoteToken": {
+   "address": "So11111111111111111111111111111111111111112",
+   "name": "Wrapped SOL",
+   "symbol": "SOL"
+  },
+  "priceNative": "0.000002930",
+  "priceUsd": "0.0001760",
+  "txns": {
+   "m5": {
+    "buys": 1013,
+    "sells": 254
+   },
+   "h1": {
+    "buys": 11711,
+    "sells": 4775
+   },
+   "h6": {
+    "buys": 20847,
+    "sells": 7792
+   },
+   "h24": {
+    "buys": 20847,
+    "sells": 7792
+   }
+  },
+  "volume": {
+   "h24": 574622.67,
+   "h6": 574622.67,
+   "h1": 145858.71,
+   "m5": 5512.45
+  },
+  "priceChange": {
+   "m5": -4.17,
+   "h1": -5.93,
+   "h6": 607,
+   "h24": 607
+  },
+  "liquidity": {
+   "base": 80839555,
+   "quote": 218.8703,
+   "usd": 27386.95
+  },
+  "fdv": 175783,
+  "marketCap": 175783,
+  "pairCreatedAt": 1797660312000
+ },
+ {
+  "chainId": "solana",
+  "dexId": "pumpswap",
+  "url": "https://dexscreener.com/solana/6gbkagav6sqtkwk47lwdg95wg8aarywggxb9nbm8d6vr",
+  "pairAddress": "6GbKagAv6SQTkWk47LwDG95wg8AArywGgxb9nBm8d6Vr",
+  "baseToken": {
+   "address": "5Qr4jWiPmRCAUNUi68rrWrLtJVV4UMXXx4EgTAcKrEfi",
+   "name": "Effective Autism",
+   "symbol": "e/tism"
+  },
+  "quoteToken": {
+   "address": "So11111111111111111111111111111111111111112",
+   "name": "Wrapped SOL",
+   "symbol": "SOL"
+  },
+  "priceNative": "0.0000001923",
+  "priceUsd": "0.00001155",
+  "txns": {
+   "m5": {
+    "buys": 9,
+    "sells": 1
+   },
+   "h1": {
+    "buys": 21,
+    "sells": 14
+   },
+   "h6": {
+    "buys": 360,
+    "sells": 293
+   },
+   "h24": {
+    "buys": 659,
+    "sells": 537
+   }
+  },
+  "volume": {
+   "h24": 35872.61,
+   "h6": 18065.82,
+   "h1": 1187.85,
+   "m5": 520.34
+  },
+  "priceChange": {
+   "m5": -10.81,
+   "h1": -13.49,
+   "h6": -42.03,
+   "h24": -54.01
+  },
+  "liquidity": {
+   "base": 303951727,
+   "quote": 40.5153,
+   "usd": 5946.96
+  },
+  "fdv": 11540,
+  "marketCap": 11540,
+  "pairCreatedAt": 1797640816000
+ },
+ {
+  "chainId": "solana",
+  "dexId": "pumpswap",
+  "url": "https://dexscreener.com/solana/ckwoseseprotamgekkqcfoycthxtcixrbr38oegwpbb5",
+  "pairAddress": "CKWosEsEproTamGEkkqCFoYcthxtCixrbr38oEGWPBb5",
+  "baseToken": {
+   "address": "2ypT9oPiBSYydfgXry1CjRYF2xy2ydQDCTTGYmwZpump",
+   "name": "Demy",
+   "symbol": "Demy"
+  },
+  "quoteToken": {
+   "address": "So11111111111111111111111111111111111111112",
+   "name": "Wrapped SOL",
+   "symbol": "SOL"
+  },
+  "priceNative": "0.00000002852",
+  "priceUsd": "0.000001717",
+  "txns": {
+   "m5": {
+    "buys": 0,
+    "sells": 0
+   },
+   "h1": {
+    "buys": 1,
+    "sells": 5
+   },
+   "h6": {
+    "buys": 385,
+    "sells": 473
+   },
+   "h24": {
+    "buys": 385,
+    "sells": 473
+   }
+  },
+  "volume": {
+   "h24": 17439.93,
+   "h6": 17439.93,
+   "h1": 45.75
+  },
+  "priceChange": {
+   "h1": -5.43,
+   "h6": -93.67,
+   "h24": -93.67
+  },
+  "liquidity": {
+   "base": 785604032,
+   "quote": 4.8682,
+   "usd": 1642.24
+  },
+  "fdv": 1715,
+  "marketCap": 1715,
+  "pairCreatedAt": 1797659020000
+ },
+ {
+  "chainId": "solana",
+  "dexId": "pumpfun",
+  "url": "https://dexscreener.com/solana/b9i5zrrbtmttdetfitqxjjebpaptbsizxrwhhtsnnvhv",
+  "pairAddress": "B9i5zrRBTMTTDeTFiTqxJJEbpapTBSiZxrWHhTsnNVHV",
+  "baseToken": {
+   "address": "BxrVt9JfhWyL1uncmh9VWEp557reJ7pktAR38sDNpump",
+   "name": "Rattlesnake",
+   "symbol": "RATTLESNAKE"
+  },
+  "quoteToken": {
+   "address": "So11111111111111111111111111111111111111112",
+   "name": "Wrapped SOL",
+   "symbol": "SOL"
+  },
+  "priceNative": "0.0000004108",
+  "priceUsd": "0.00002424",
+  "txns": {
+   "m5": {
+    "buys": 0,
+    "sells": 0
+   },
+   "h1": {
+    "buys": 0,
+    "sells": 0
+   },
+   "h6": {
+    "buys": 0,
+    "sells": 0
+   },
+   "h24": {
+    "buys": 856,
+    "sells": 679
+   }
+  },
+  "volume": {
+   "h24": 62466.04
+  },
+  "priceChange": {
+   "h24": 1047
+  },
+  "fdv": 24246.04,
+  "marketCap": 24246.04,
+  "pairCreatedAt": 1797643923000
+ },
+ {
+  "chainId": "solana",
+  "dexId": "pumpfun",
+  "url": "https://dexscreener.com/solana/a8dhd6nxpd3cbwy68sfcsawghbimpytnssvvszpscpym",
+  "pairAddress": "A8dhd6nxpD3Cbwy68SFCsAWGhBimpyTNSSVVszPSCPyM",
+  "baseToken": {
+   "address": "9yLfpV8TyuCV9Q6HZSeJBgrHuLe6CbVZHg8jjXKkpump",
+   "name": "Lip Light",
+   "symbol": "LIPLIGHT"
+  },
+  "quoteToken": {
+   "address": "So11111111111111111111111111111111111111112",
+   "name": "Wrapped SOL",
+   "symbol": "SOL"
+  },
+  "priceNative": "0.0000001071",
+  "priceUsd": "0.000006439",
+  "txns": {
+   "m5": {
+    "buys": 66,
+    "sells": 45
+   },
+   "h1": {
+    "buys": 1426,
+    "sells": 656
+   },
+   "h6": {
+    "buys": 1426,
+    "sells": 656
+   },
+   "h24": {
+    "buys": 1566,
+    "sells": 787
+   }
+  },
+  "volume": {
+   "h24": 51831.48,
+   "h6": 45163.92,
+   "h1": 45163.92,
+   "m5": 3635.24
+  },
+  "priceChange": {
+   "m5": 5.26,
+   "h1": 293,
+   "h6": 293,
+   "h24": 163
+  },
+  "fdv": 6439.41,
+  "marketCap": 6439.41,
+  "pairCreatedAt": 1797588810000
+ },
+ {
+  "chainId": "solana",
+  "dexId": "pumpfun",
+  "url": "https://dexscreener.com/solana/9vkth1ebh8ejmmjfagp8k5sadyj9fspk7stqfderhds8",
+  "pairAddress": "9vKTH1Ebh8eJMmJfaGP8k5saDyJ9fSpK7stqfdeRHds8",
+  "baseToken": {
+   "address": "8xonavGw7EMbG1EySj3VQcxNQ86SZCTCWX3DGVe7pump",
+   "name": "QED the Proof Rattlers",
+   "symbol": "QED"
+  },
+  "quoteToken": {
+   "address": "So11111111111111111111111111111111111111112",
+   "name": "Wrapped SOL",
+   "symbol": "SOL"
+  },
+  "priceNative": "0.0000001315",
+  "priceUsd": "0.000007907",
+  "txns": {
+   "m5": {
+    "buys": 17,
+    "sells": 7
+   },
+   "h1": {
+    "buys": 1140,
+    "sells": 616
+   },
+   "h6": {
+    "buys": 1140,
+    "sells": 616
+   },
+   "h24": {
+    "buys": 1140,
+    "sells": 616
+   }
+  },
+  "volume": {
+   "h24": 45673.49,
+   "h6": 45673.49,
+   "h1": 45673.49,
+   "m5": 766.11
+  },
+  "priceChange": {
+   "m5": 17.12,
+   "h1": 351,
+   "h6": 351,
+   "h24": 351
+  },
+  "fdv": 7907.77,
+  "marketCap": 7907.77,
+  "pairCreatedAt": 1797663063000
+ }
+]

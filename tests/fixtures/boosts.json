@@ -1,0 +1,44 @@
+[
+ {
+  "chainId": "solana",
+  "tokenAddress": "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump",
+  "url": "https://dexscreener.com/solana/6gjuppprkkwngatyb83rv3bfcgfd3igfxd2cls4spump",
+  "amount": 30,
+  "totalAmount": 30
+ },
+ {
+  "chainId": "solana",
+  "tokenAddress": "5Qr4jWiPmRCAUNUi68rrWrLtJVV4UMXXx4EgTAcKrEfi",
+  "url": "https://dexscreener.com/solana/5qr4jwipmrcaunui68rrwrltjvv4umxxx4egtackrefi",
+  "amount": 30,
+  "totalAmount": 30
+ },
+ {
+  "chainId": "solana",
+  "tokenAddress": "EKfyQFrUNsqnfjcVtrjxUkyNWKCmr9zo46H2VujVpump",
+  "url": "https://dexscreener.com/solana/ekfyqfrunsqnfjcvtrjxukynwkcmr9zo46h2vujvpump",
+  "amount": 100,
+  "totalAmount": 200
+ },
+ {
+  "chainId": "solana",
+  "tokenAddress": "EY9LmoxiTM2NDqfF5wWkiDvNpPjeiyWj3aRcGGgBM48e",
+  "url": "https://dexscreener.com/solana/ey9lmoxitm2ndqff5wwkidvnppjeiywj3arcgggbm48e",
+  "amount": 10,
+  "totalAmount": 10
+ },
+ {
+  "chainId": "solana",
+  "tokenAddress": "7vyEg5W8vQhk9fnu6TzXvTfmSncfdiWKjVWFxB4Fpump",
+  "url": "https://dexscreener.com/solana/7vyeg5w8vqhk9fnu6tzxvtfmsncfdiwkjvwfxb4fpump",
+  "amount": 10,
+  "totalAmount": 10
+ },
+ {
+  "chainId": "solana",
+  "tokenAddress": "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump",
+  "url": "https://dexscreener.com/solana/8j1rjyzn5s3zhfqm19mmy3pb7gw3cjj3cm6vxczgpump",
+  "amount": 10,
+  "totalAmount": 10
+ }
+]
