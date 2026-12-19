@@ -41,7 +41,11 @@ def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    url = database_url()
+    try:
+        url = database_url()
+    except RuntimeError as error:
+        print(error, file=sys.stderr)
+        return 2
     with connect(url) as conn:
         applied = migrate(conn)
         if args.command == "serve":

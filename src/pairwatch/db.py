@@ -46,6 +46,8 @@ def open_pool(url: str, *, max_size: int = 5, read_only: bool = False) -> Connec
         max_size=max_size,
         kwargs={"row_factory": dict_row},
         configure=_read_only if read_only else None,
+        # Hosted databases drop idle connections; test each one before lending it.
+        check=ConnectionPool.check_connection,
         open=False,
     )
     pool.open(wait=True, timeout=30)

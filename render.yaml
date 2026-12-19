@@ -1,0 +1,16 @@
+# Render blueprint: one web service that serves the API and the dashboard.
+# The database lives elsewhere (any PostgreSQL); set DATABASE_URL in the
+# Render dashboard. The pipeline itself runs from .github/workflows/ingest.yml.
+services:
+  - type: web
+    name: pairwatch
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: pairwatch serve --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DATABASE_URL
+        sync: false

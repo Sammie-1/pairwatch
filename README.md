@@ -118,6 +118,23 @@ under `/api`, and interactive API documentation at `/api/docs`.
 With `DATABASE_URL` unset, pairwatch starts its own PostgreSQL in `.pgdata/`.
 Set `DATABASE_URL` to use a real server. See `.env.example` for the settings.
 
+## Deploying
+
+The repository is set up to run as two free pieces sharing one database:
+
+- **The web service** (API and dashboard) on Render, from `render.yaml`.
+- **The pipeline** as a scheduled GitHub Actions job
+  (`.github/workflows/ingest.yml`), every ten minutes.
+
+They are separate on purpose. A free web service sleeps when nobody visits, and
+a pipeline that sleeps leaves holes in the history. Run from a scheduler, it
+keeps recording whether or not anyone is looking, and the web service can stay
+read-only.
+
+Both need one setting, `DATABASE_URL`, pointing at any PostgreSQL (a free Neon
+database works). Set it as an environment variable on the web service and as a
+repository secret for the job. The tables are created on first start.
+
 ## The API
 
 Read-only JSON. It needs no key, because nothing it offers can change anything:
@@ -175,7 +192,6 @@ mock, and the API is replaced by responses recorded from the live service
 
 ## Not built yet
 
-- Hosting. Today it runs where you start it.
 - Checking the score against what later happened to each pair.
 - Sources beyond Dexscreener's profile and boost feeds, which only surface
   tokens whose owners paid for a listing or promotion.
