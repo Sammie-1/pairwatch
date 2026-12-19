@@ -109,10 +109,48 @@ pairwatch ingest                  # run once
 pairwatch top                     # highest-scoring pairs
 pairwatch runs                    # recent runs and how they went
 pairwatch watch --interval 300    # run every five minutes
+pairwatch serve --ingest-every 300   # API and dashboard, with the pipeline on a timer
 ```
+
+`serve` listens on http://127.0.0.1:8000. The dashboard is at `/`, the API
+under `/api`, and interactive API documentation at `/api/docs`.
 
 With `DATABASE_URL` unset, pairwatch starts its own PostgreSQL in `.pgdata/`.
 Set `DATABASE_URL` to use a real server. See `.env.example` for the settings.
+
+## The API
+
+Read-only JSON. It needs no key, because nothing it offers can change anything:
+its database connections are opened read-only, so PostgreSQL itself refuses a
+write.
+
+| Route | Returns |
+| --- | --- |
+| `GET /api/pairs` | Each token's best pair, highest score first. Filters: `chain`, `min_score`, `hide_flagged`, `limit` |
+| `GET /api/pairs/{chain}/{address}` | One pair and its snapshots, oldest first. `history` limits how many |
+| `GET /api/runs` | Recent pipeline runs and what went wrong in each |
+| `GET /api/stats` | Totals, pairs per chain and the last finished run |
+| `GET /api/health` | Whether the database answers |
+
+Money is sent as strings (`"0.0000004108"`), so no precision is lost on the
+way to the browser. Filters are validated before they reach a query.
+
+## The dashboard
+
+Three pages, plain HTML, CSS and JavaScript with no build step:
+
+- **Pairs:** the scored list, with filters, and a line saying how fresh the
+  data is. It warns when the last run failed or nothing has run for 30 minutes.
+- **A pair:** the score, each warning in plain words, where every point came
+  from, charts of score and pool size over time, and a table of every look.
+- **Runs:** every pipeline run and what went wrong in it.
+
+Token names and symbols are written by strangers, so the page writes them as
+text, never as HTML, and is served with a content security policy that allows
+no inline or third-party script. Charts can be read with the keyboard, and the
+table under them carries the same numbers. Fonts are Atkinson Hyperlegible Next
+and Mono (SIL Open Font License), self-hosted; they were designed to keep
+lookalike characters such as 0 and O apart, which matters for addresses.
 
 ## Tests
 
@@ -121,7 +159,7 @@ pytest
 ruff check .
 ```
 
-96 tests. The storage and pipeline tests run against a real PostgreSQL, not a
+122 tests. The storage, pipeline and API tests run against a real PostgreSQL, not a
 mock, and the API is replaced by responses recorded from the live service
 (`tests/fixtures/`), fed through the real parsers. They cover:
 
@@ -132,11 +170,12 @@ mock, and the API is replaced by responses recorded from the live service
 - the pipeline: history accumulating, tokens re-checked after leaving the
   feeds, the tracking window, partial and failed runs, the run lock, a crash
   mid-write leaving nothing half-stored
+- the API: filters, refused inputs, exact money, history order, 404s, and that
+  its connections cannot write
 
 ## Not built yet
 
-- An HTTP API and a dashboard over the stored history.
-- Scheduled hosting. Today it runs where you start it.
+- Hosting. Today it runs where you start it.
 - Checking the score against what later happened to each pair.
 - Sources beyond Dexscreener's profile and boost feeds, which only surface
   tokens whose owners paid for a listing or promotion.
@@ -153,6 +192,8 @@ src/pairwatch/
   store.py           every SQL statement
   ingest.py          one run of the pipeline
   db.py              connection and migrations
+  api.py             the read-only HTTP API
+  web/               the dashboard
   cli.py             the command line
-tests/               96 tests and recorded API responses
+tests/               122 tests and recorded API responses
 ```

@@ -10,8 +10,10 @@ readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Samuel Oyegbami" }]
 dependencies = [
+  "fastapi>=0.115",
   "httpx>=0.27",
-  "psycopg[binary]>=3.2",
+  "psycopg[binary,pool]>=3.2",
+  "uvicorn>=0.30",
 ]
 
 [project.optional-dependencies]
@@ -26,6 +28,9 @@ pairwatch = "pairwatch.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pairwatch"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"migrations" = "pairwatch/migrations"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

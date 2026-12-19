@@ -7,8 +7,12 @@ from pathlib import Path
 
 import psycopg
 from psycopg.rows import dict_row
+from psycopg_pool import ConnectionPool
 
-MIGRATIONS_DIR = Path(__file__).resolve().parents[2] / "migrations"
+_PACKAGED = Path(__file__).resolve().parent / "migrations"
+MIGRATIONS_DIR = (
+    _PACKAGED if _PACKAGED.is_dir() else Path(__file__).resolve().parents[2] / "migrations"
+)
 LOCAL_DATA_DIR = Path(__file__).resolve().parents[2] / ".pgdata"
 
 # Keeps two migrators, and two pipeline runs, from working at the same time.
@@ -28,6 +32,24 @@ def database_url() -> str:
             "Set DATABASE_URL, or install the dev extras to use a local PostgreSQL."
         ) from error
     return pgserver.get_server(LOCAL_DATA_DIR, cleanup_mode="stop").get_uri()
+
+
+def _read_only(conn: psycopg.Connection) -> None:
+    conn.read_only = True
+
+
+def open_pool(url: str, *, max_size: int = 5, read_only: bool = False) -> ConnectionPool:
+    """A pool of connections. With read_only, PostgreSQL itself refuses any write."""
+    pool = ConnectionPool(
+        url,
+        min_size=1,
+        max_size=max_size,
+        kwargs={"row_factory": dict_row},
+        configure=_read_only if read_only else None,
+        open=False,
+    )
+    pool.open(wait=True, timeout=30)
+    return pool
 
 
 def connect(url: str) -> psycopg.Connection:

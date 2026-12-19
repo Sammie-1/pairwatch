@@ -1,17 +1,18 @@
-"""Command line: `pairwatch migrate | ingest | watch | top | runs`."""
+"""Command line: `pairwatch migrate | ingest | watch | serve | top | runs`."""
 
 from __future__ import annotations
 
 import argparse
 import os
 import sys
+import threading
 import time
 from datetime import UTC, datetime
 from decimal import Decimal
 
 from . import store
 from .client import DexscreenerClient
-from .db import connect, database_url, migrate
+from .db import connect, database_url, migrate, open_pool
 from .ingest import RunResult, Settings, run_once
 
 
@@ -25,13 +26,27 @@ def main(argv: list[str] | None = None) -> int:
     top = commands.add_parser("top", help="show the highest-scoring pairs")
     top.add_argument("--limit", type=int, default=20)
     commands.add_parser("runs", help="show recent pipeline runs")
+    serve = commands.add_parser("serve", help="serve the API and dashboard")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
+    serve.add_argument(
+        "--ingest-every",
+        type=int,
+        default=0,
+        metavar="SECONDS",
+        help="also run the pipeline on this timer (0 = do not)",
+    )
     args = parser.parse_args(argv)
 
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    with connect(database_url()) as conn:
+    url = database_url()
+    with connect(url) as conn:
         applied = migrate(conn)
+        if args.command == "serve":
+            conn.close()
+            return _serve(url, args.host, args.port, args.ingest_every)
         if args.command == "migrate":
             print("applied: " + ", ".join(applied) if applied else "nothing to apply")
         elif args.command == "ingest":
@@ -76,6 +91,37 @@ def _watch(conn, interval: int) -> None:  # noqa: ANN001
                 time.sleep(interval)
         except KeyboardInterrupt:
             print("stopped")
+
+
+def _serve(url: str, host: str, port: int, ingest_every: int) -> int:
+    import uvicorn
+
+    from .api import create_app
+
+    stop = threading.Event()
+    if ingest_every > 0:
+        threading.Thread(
+            target=_ingest_loop, args=(url, max(ingest_every, 30), stop), daemon=True
+        ).start()
+    pool = open_pool(url, read_only=True)
+    try:
+        uvicorn.run(create_app(pool), host=host, port=port, log_level="info")
+    finally:
+        stop.set()
+        pool.close()
+    return 0
+
+
+def _ingest_loop(url: str, interval: int, stop: threading.Event) -> None:
+    """Runs beside the web server. A failed run is reported and the timer goes on."""
+    with DexscreenerClient() as client:
+        while not stop.is_set():
+            try:
+                with connect(url) as conn:
+                    _print_result(run_once(conn, client, now=_now(), settings=_settings()))
+            except Exception as error:  # noqa: BLE001
+                print(f"run failed: {type(error).__name__}: {error}")
+            stop.wait(interval)
 
 
 def _print_result(result: RunResult) -> None:

@@ -180,7 +180,14 @@ def insert_snapshot(
     return row is not None
 
 
-def top_pairs(conn: psycopg.Connection, *, limit: int = 20) -> list[dict[str, Any]]:
+def top_pairs(
+    conn: psycopg.Connection,
+    *,
+    limit: int = 20,
+    chain_id: str | None = None,
+    min_score: int = 0,
+    hide_flagged: bool = False,
+) -> list[dict[str, Any]]:
     """The best pair of each token, by its most recent snapshot."""
     return conn.execute(
         """
@@ -191,8 +198,9 @@ def top_pairs(conn: psycopg.Connection, *, limit: int = 20) -> list[dict[str, An
         ), best AS (
           SELECT DISTINCT ON (p.chain_id, p.token_address)
                  p.chain_id, p.token_address, p.pair_address, p.dex_id, p.base_symbol,
-                 p.base_name, p.url, p.pair_created_at, l.captured_at, l.score, l.flags,
-                 l.score_parts, l.liquidity_usd, l.volume_h24_usd, l.price_usd,
+                 p.base_name, p.quote_symbol, p.url, p.pair_created_at, l.captured_at,
+                 l.score, l.flags, l.score_parts, l.liquidity_usd, l.volume_h24_usd,
+                 l.price_usd,
                  (SELECT count(*) FROM pair_snapshots h
                    WHERE h.chain_id = p.chain_id AND h.pair_address = p.pair_address) AS snapshots
             FROM latest l
@@ -200,11 +208,65 @@ def top_pairs(conn: psycopg.Connection, *, limit: int = 20) -> list[dict[str, An
            ORDER BY p.chain_id, p.token_address, l.score DESC, l.liquidity_usd DESC NULLS LAST
         )
         SELECT * FROM best
+         WHERE score >= %(min_score)s
+           AND (%(chain_id)s::text IS NULL OR chain_id = %(chain_id)s)
+           AND (NOT %(hide_flagged)s OR flags = '{}')
          ORDER BY score DESC, liquidity_usd DESC NULLS LAST, chain_id, pair_address
-         LIMIT %s
+         LIMIT %(limit)s
         """,
-        (limit,),
+        {"limit": limit, "chain_id": chain_id, "min_score": min_score,
+         "hide_flagged": hide_flagged},
     ).fetchall()
+
+
+def get_pair(conn: psycopg.Connection, chain_id: str, pair_address: str) -> dict[str, Any] | None:
+    return conn.execute(
+        """
+        SELECT p.*, t.has_profile, t.boost_total, t.first_seen_at AS token_first_seen_at
+          FROM pairs p
+          JOIN tokens t ON t.chain_id = p.chain_id AND t.address = p.token_address
+         WHERE p.chain_id = %s AND p.pair_address = %s
+        """,
+        (chain_id, pair_address),
+    ).fetchone()
+
+
+def pair_history(
+    conn: psycopg.Connection, chain_id: str, pair_address: str, *, limit: int = 500
+) -> list[dict[str, Any]]:
+    """The most recent snapshots of a pair, oldest first."""
+    rows = conn.execute(
+        """
+        SELECT captured_at, price_usd, liquidity_usd, fdv_usd, market_cap_usd, volume_h24_usd,
+               buys_h24, sells_h24, price_change_h24, score, score_parts, flags
+          FROM pair_snapshots
+         WHERE chain_id = %s AND pair_address = %s
+         ORDER BY captured_at DESC LIMIT %s
+        """,
+        (chain_id, pair_address, limit),
+    ).fetchall()
+    return rows[::-1]
+
+
+def stats(conn: psycopg.Connection) -> dict[str, Any]:
+    row = conn.execute(
+        """
+        SELECT (SELECT count(*) FROM tokens) AS tokens,
+               (SELECT count(*) FROM pairs) AS pairs,
+               (SELECT count(*) FROM pair_snapshots) AS snapshots,
+               (SELECT count(*) FROM ingest_runs) AS runs,
+               (SELECT min(started_at) FROM ingest_runs) AS first_run_at
+        """
+    ).fetchone()
+    assert row is not None
+    chains = conn.execute(
+        "SELECT chain_id, count(*) AS pairs FROM pairs GROUP BY chain_id"
+        " ORDER BY count(*) DESC, chain_id"
+    ).fetchall()
+    last = conn.execute(
+        "SELECT * FROM ingest_runs WHERE status <> 'running' ORDER BY id DESC LIMIT 1"
+    ).fetchone()
+    return {**row, "chains": chains, "last_run": last}
 
 
 def recent_runs(conn: psycopg.Connection, *, limit: int = 10) -> list[dict[str, Any]]:
