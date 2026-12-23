@@ -123,8 +123,9 @@ Set `DATABASE_URL` to use a real server. See `.env.example` for the settings.
 The repository is set up to run as two free pieces sharing one database:
 
 - **The web service** (API and dashboard) on Render, from `render.yaml`.
-- **The pipeline** as a scheduled GitHub Actions job
-  (`.github/workflows/ingest.yml`), every ten minutes.
+- **The pipeline** as a GitHub Actions job (`.github/workflows/ingest.yml`),
+  meant to run every ten minutes. Its timer is switched off until the project
+  is deployed; the file says how to turn it on.
 
 They are separate on purpose. A free web service sleeps when nobody visits, and
 a pipeline that sleeps leaves holes in the history. Run from a scheduler, it

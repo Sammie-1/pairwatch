@@ -6,6 +6,8 @@ services:
     name: pairwatch
     runtime: python
     plan: free
+    # No automatic redeploy on every push while the deployment is on hold.
+    autoDeploy: false
     # Same region as the database (Neon, AWS US East 1), so queries stay fast.
     region: virginia
     buildCommand: pip install .

@@ -2,9 +2,11 @@ name: ingest
 
 # Runs the pipeline on a timer, so history keeps building even while the web
 # service is asleep. Needs one repository secret: DATABASE_URL.
+# The timer is switched off until the project is deployed. To turn it on, set
+# the DATABASE_URL secret, then put these two lines back under `on:`
+#   schedule:
+#     - cron: "*/10 * * * *"
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 # Never two at once. The pipeline also takes a database lock, so this is a
